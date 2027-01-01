@@ -101,7 +101,8 @@ def project_heading():
 
 
 def image(file, alt):
-    return f'<img src="./{file}.svg" width="860" alt={quoteattr(alt)} />'
+    src = render_links.asset_url(file + ".svg")
+    return f'<img src="{src}" width="860" alt={quoteattr(alt)} />'
 
 
 def main():
@@ -128,7 +129,7 @@ def main():
                                       project["description"], *project["stack"]]))
         card = image("projects/" + project["slug"], alt)
         content.append(f'<a href={quoteattr(project["url"])}>{card}</a>')
-    content.extend(render_links.buttons(read("links.json")["links"]))
+    content.append(render_links.buttons(read("links.json")["links"]))
     (ROOT / "README.md").write_text("\n\n".join(content) + "\n", encoding="utf-8")
 
 

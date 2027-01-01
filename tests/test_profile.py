@@ -1,4 +1,5 @@
 import json
+from hashlib import sha256
 import re
 import unittest
 from datetime import date, timedelta
@@ -58,12 +59,16 @@ class ProfileTests(unittest.TestCase):
 
     def test_contact_buttons(self):
         readme = (ROOT / "README.md").read_text()
+        row = next(line for line in readme.splitlines() if "links/portfolio.svg" in line)
+        self.assertIn("links/linkedin.svg", row)
+        self.assertEqual(row.count('width="49%"'), 2)
+        self.assertNotIn("<br", row)
         for link in json.loads((ROOT / "links.json").read_text())["links"]:
             file = "links/" + link["slug"] + ".svg"
-            self.assertIn(f'<a href="{link["url"]}"><img src="./{file}"', readme)
+            self.assertIn(f'<a href="{link["url"]}"><img src="./{file}?v=', readme)
             svg = ElementTree.parse(ROOT / file).getroot()
             self.assertEqual(svg.findtext("{*}title"), link["label"])
-            self.assertEqual(svg.get("width"), "276")
+            self.assertEqual(svg.get("width"), "360")
             self.assertIsNotNone(svg.find(".//{*}animateTransform"))
 
     def test_language_aggregation(self):
@@ -74,11 +79,17 @@ class ProfileTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             summarize([])
 
+    def test_asset_versions(self):
+        assets = re.findall(r'src="\./([^?]+)\?v=([0-9a-f]+)"', (ROOT / "README.md").read_text())
+        self.assertEqual(len(assets), 10)
+        for path, version in assets:
+            self.assertEqual(version, sha256((ROOT / path).read_bytes()).hexdigest()[:12])
+
     def test_generated_assets(self):
         data = json.loads((ROOT / "data/contributions.json").read_text())
         self.assertEqual(data["stats"], compute_stats(last_year(data["days"])))
         readme = (ROOT / "README.md").read_text()
-        files = re.findall(r'<img src="./([^"]+)" width="860" alt="[^"]+"', readme)
+        files = re.findall(r'<img src="\./([^?]+)\?v=[0-9a-f]{12}" width="860" alt="[^"]+"', readme)
         self.assertEqual(len(files), 8)
         self.assertIn("projects/title.svg", files)
         self.assertEqual(files[-3:], ["projects/aha.svg", "projects/bytebound.svg",
