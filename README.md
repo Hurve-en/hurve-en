@@ -8,12 +8,14 @@
 
 <img src="./contrib-heatmap.svg" width="860" alt="Last 365 days: 1,470 contributions on 263 days. Current streak 18 days, longest 145 days." />
 
-### Selected projects
+<img src="./projects/title.svg" width="860" alt="Selected projects — open a card to view its repository" />
 
-<a href="https://github.com/Hurve-en/aha"><img src="./projects/aha.svg" width="860" alt="AHA · In development · Pick a Cebu meetup spot by travel time, budget and interests. · Expo · Supabase · PostgreSQL · OSRM" /></a>
+<a href="https://github.com/Hurve-en/aha"><img src="./projects/aha.svg" width="860" alt="AHA · In development · Plan a Cebu meetup around travel times and budgets. · Expo · Supabase · PostgreSQL · OSRM" /></a>
 
-<a href="https://github.com/Hurve-en/bytebound"><img src="./projects/bytebound.svg" width="860" alt="Bytebound · Run coding exercises and get feedback in your browser. · TypeScript · Pyodide · QuickJS · sql.js" /></a>
+<a href="https://github.com/Hurve-en/bytebound"><img src="./projects/bytebound.svg" width="860" alt="Bytebound · Write code and check your answers in the browser. · TypeScript · Pyodide · QuickJS · sql.js" /></a>
 
-<a href="https://github.com/Hurve-en/cita-cebu-clean-ai"><img src="./projects/cebucleanai.svg" width="860" alt="CebuCleanAI · Identify waste from a photo using AI that runs on your phone. · React Native · Expo · ONNX Runtime · SQLite" /></a>
+<a href="https://github.com/Hurve-en/cita-cebu-clean-ai"><img src="./projects/cebucleanai.svg" width="860" alt="CebuCleanAI · Classify waste from a photo with on-device AI. · React Native · Expo · ONNX Runtime · SQLite" /></a>
 
-<p align="center"><a href="https://hurveen-portfolio.vercel.app/">Portfolio ↗</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/hurveen-veloso-734450265/">LinkedIn ↗</a></p>
+<p align="center"><a href="https://hurveen-portfolio.vercel.app/"><img src="./links/portfolio.svg" width="276" alt="Portfolio" /></a></p>
+
+<p align="center"><a href="https://www.linkedin.com/in/hurveen-veloso-734450265/"><img src="./links/linkedin.svg" width="276" alt="LinkedIn" /></a></p>

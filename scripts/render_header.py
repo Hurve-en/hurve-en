@@ -76,28 +76,24 @@ def main():
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="280" viewBox="0 0 860 280" role="img" aria-labelledby="title">
 <title id="title">{escape(name)} (@{username}) — CS student · {headline}</title>
 <style>
+@media (prefers-reduced-motion:reduce) {{.scan {{display:none}}}}
 text {{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}}
 @media (prefers-reduced-motion: no-preference) {{
   @keyframes wave {{
     0%, 20%, 100% {{transform:translateY(0)}}
     9% {{transform:translateY(-9px)}}
   }}
-  @keyframes scan {{
-    0%, 70%, 100% {{opacity:0; transform:translateY(0)}}
-    6% {{opacity:1}}
-    61% {{opacity:1; transform:translateY(220px)}}
-    69% {{opacity:0; transform:translateY(238px)}}
-  }}
   @keyframes blink {{50% {{opacity:0}}}}
   .letter {{animation:wave 4s ease-in-out infinite}}
-  .scan {{animation:scan 5s linear infinite}}
   .cursor {{animation:blink 1.2s steps(1) infinite}}
 }}
 </style>
 <rect x=".5" y=".5" width="859" height="279" rx="12" fill="#09140d" stroke="#193322"/>
 <g transform="translate(22 21)">
 {matrix(portrait(), 6, 1)}
-<g class="scan" opacity="0" fill="#8affaa">
+<g class="scan" opacity="0">
+<animateTransform attributeName="transform" type="translate" values="0 4;0 236;0 236" keyTimes="0;.85;1" dur="3.6s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.06;.78;.85;1" dur="3.6s" repeatCount="indefinite"/>
 <path d="M0 0H239" stroke="#7bff95" stroke-width="2" stroke-dasharray="5 1"/>
 <path d="M0 -4H239" stroke="#39d353" stroke-width="4" stroke-dasharray="5 1" opacity=".45"/>
 </g>

@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+from render_links import arrow
+
 ROOT = Path(__file__).resolve().parents[1]
 COLORS = ("#102218", "#0e4429", "#006d32", "#26a641", "#39d353")
 
@@ -82,6 +84,21 @@ def pixel_art(slug):
     return "\n".join(cells)
 
 
+def accent(slug):
+    if slug == "aha":
+        return """<circle cx="52" cy="38" r="4" stroke="#9affb2" fill="none" stroke-width="2">
+<animate attributeName="r" values="4;35;35" dur="2.2s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="1;0;0" dur="2.2s" repeatCount="indefinite"/>
+</circle>"""
+    if slug == "bytebound":
+        return """<path d="M23 94h16" stroke="#afffc3" stroke-width="4">
+<animateTransform attributeName="transform" type="translate" values="0 0;21 0;42 0;0 0"
+calcMode="discrete" dur="1.8s" repeatCount="indefinite"/></path>"""
+    return """<path d="M6 10H98" stroke="#afffc3" stroke-width="2" stroke-dasharray="6 1">
+<animateTransform attributeName="transform" type="translate" values="0 0;0 82;0 0"
+dur="3s" repeatCount="indefinite"/></path>"""
+
+
 def render(project):
     name = escape(project["name"])
     description = escape(project["description"])
@@ -94,8 +111,9 @@ def render(project):
 <title id="title">{name}</title>
 <desc id="description">{description} {stack}</desc>
 <style>
+@media (prefers-reduced-motion:reduce) {{.moving {{display:none}}}}
 @media (prefers-reduced-motion: no-preference) {{
-  .lit {{ animation: sweep 3.4s ease-in-out infinite; }}
+  .lit {{ animation: sweep 2.8s ease-in-out infinite; }}
   @keyframes sweep {{
     0%, 26%, 100% {{ opacity: 1; }}
     7% {{ opacity: .4; }}
@@ -106,6 +124,7 @@ def render(project):
 <rect x=".5" y=".5" width="859" height="143" rx="12" fill="#09140d" stroke="#193322"/>
 <g transform="translate(22 20)">
 {pixel_art(project["slug"])}
+<g class="moving">{accent(project["slug"])}</g>
 </g>
 <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
 <text x="152" y="45" fill="#e6f4ea" font-weight="700" font-size="29">{name}</text>
@@ -113,7 +132,7 @@ def render(project):
 <text x="152" y="80" fill="#e6f4ea" font-size="18">{description}</text>
 <text x="152" y="115" fill="#39d353" font-size="16">{stack}</text>
 </g>
-<path d="M818 44l16-16m-14 0h14v14" stroke="#39d353" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+{arrow(808, 24)}
 </svg>
 """
 

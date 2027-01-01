@@ -7,7 +7,7 @@ from xml.etree import ElementTree
 
 from scripts.fetch_contributions import compute_stats, last_year, parse_calendar
 from scripts.fetch_repositories import summarize
-from scripts.render_heatmap_svg import render
+from scripts.render_heatmap_svg import render, streaks, date_span
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -46,6 +46,26 @@ class ProfileTests(unittest.TestCase):
             self.assertEqual(len(weeks), 53)
             self.assertEqual(sum(len(w.findall("{*}rect")) for w in weeks), 365)
 
+    def test_streak_dates_and_outlines(self):
+        self.assertEqual(streaks(calendar([0, 0])), (None, None))
+        self.assertEqual(streaks(calendar([1, 1, 0, 1, 1, 0])), ((3, 4), (0, 1)))
+        self.assertEqual(streaks(calendar([1, 1, 0, 0])), (None, (0, 1)))
+        days = calendar([0]*360 + [1, 1, 1, 0, 1])
+        stats = compute_stats(days)
+        svg = ElementTree.fromstring(render(days, stats))
+        self.assertEqual(len(svg.findall('.//{*}rect[@class="longest"]')), stats["longest_streak"])
+        self.assertEqual(date_span(days, streaks(days)[0]), "Dec 31, 2026")
+
+    def test_contact_buttons(self):
+        readme = (ROOT / "README.md").read_text()
+        for link in json.loads((ROOT / "links.json").read_text())["links"]:
+            file = "links/" + link["slug"] + ".svg"
+            self.assertIn(f'<a href="{link["url"]}"><img src="./{file}"', readme)
+            svg = ElementTree.parse(ROOT / file).getroot()
+            self.assertEqual(svg.findtext("{*}title"), link["label"])
+            self.assertEqual(svg.get("width"), "276")
+            self.assertIsNotNone(svg.find(".//{*}animateTransform"))
+
     def test_language_aggregation(self):
         repo = {"stargazerCount": 2, "languages": {"pageInfo": {"hasNextPage": False},
                 "edges": [{"size": 17, "node": {"name": "Python"}}]}}
@@ -59,7 +79,8 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(data["stats"], compute_stats(last_year(data["days"])))
         readme = (ROOT / "README.md").read_text()
         files = re.findall(r'<img src="./([^"]+)" width="860" alt="[^"]+"', readme)
-        self.assertEqual(len(files), 7)
+        self.assertEqual(len(files), 8)
+        self.assertIn("projects/title.svg", files)
         self.assertEqual(files[-3:], ["projects/aha.svg", "projects/bytebound.svg",
                                      "projects/cebucleanai.svg"])
         for file in files:

@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="144" viewBox="0 0 860 144" role="img" aria-labelledby="title description">
 <title id="title">AHA</title>
-<desc id="description">Pick a Cebu meetup spot by travel time, budget and interests. Expo · Supabase · PostgreSQL · OSRM</desc>
+<desc id="description">Plan a Cebu meetup around travel times and budgets. Expo · Supabase · PostgreSQL · OSRM</desc>
 <style>
+@media (prefers-reduced-motion:reduce) {.moving {display:none}}
 @media (prefers-reduced-motion: no-preference) {
-  .lit { animation: sweep 3.4s ease-in-out infinite; }
+  .lit { animation: sweep 2.8s ease-in-out infinite; }
   @keyframes sweep {
     0%, 26%, 100% { opacity: 1; }
     7% { opacity: .4; }
@@ -238,12 +239,20 @@
 <rect x="84" y="98" width="6" height="6" rx="1" fill="#102218"/>
 <rect x="91" y="98" width="6" height="6" rx="1" fill="#102218"/>
 <rect x="98" y="98" width="6" height="6" rx="1" fill="#102218"/>
+<g class="moving"><circle cx="52" cy="38" r="4" stroke="#9affb2" fill="none" stroke-width="2">
+<animate attributeName="r" values="4;35;35" dur="2.2s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="1;0;0" dur="2.2s" repeatCount="indefinite"/>
+</circle></g>
 </g>
 <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
 <text x="152" y="45" fill="#e6f4ea" font-weight="700" font-size="29">AHA</text>
 <text x="222" y="44" font-size="15" fill="#95b8a0">In development</text>
-<text x="152" y="80" fill="#e6f4ea" font-size="18">Pick a Cebu meetup spot by travel time, budget and interests.</text>
+<text x="152" y="80" fill="#e6f4ea" font-size="18">Plan a Cebu meetup around travel times and budgets.</text>
 <text x="152" y="115" fill="#39d353" font-size="16">Expo · Supabase · PostgreSQL · OSRM</text>
 </g>
-<path d="M818 44l16-16m-14 0h14v14" stroke="#39d353" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(808 24)" fill="#39d353">
+<g class="moving" fill="#afffc3"><animateTransform attributeName="transform" type="translate"
+values="0 0;5 -5;0 0;0 0" keyTimes="0;.2;.4;1" dur="2.6s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.2;.4;1" dur="2.6s" repeatCount="indefinite"/><rect x="5" y="0" width="4" height="4" rx=".7"/><rect x="10" y="0" width="4" height="4" rx=".7"/><rect x="15" y="0" width="4" height="4" rx=".7"/><rect x="20" y="0" width="4" height="4" rx=".7"/><rect x="15" y="5" width="4" height="4" rx=".7"/><rect x="20" y="5" width="4" height="4" rx=".7"/><rect x="10" y="10" width="4" height="4" rx=".7"/><rect x="20" y="10" width="4" height="4" rx=".7"/><rect x="5" y="15" width="4" height="4" rx=".7"/><rect x="20" y="15" width="4" height="4" rx=".7"/><rect x="0" y="20" width="4" height="4" rx=".7"/></g>
+<g><rect x="5" y="0" width="4" height="4" rx=".7"/><rect x="10" y="0" width="4" height="4" rx=".7"/><rect x="15" y="0" width="4" height="4" rx=".7"/><rect x="20" y="0" width="4" height="4" rx=".7"/><rect x="15" y="5" width="4" height="4" rx=".7"/><rect x="20" y="5" width="4" height="4" rx=".7"/><rect x="10" y="10" width="4" height="4" rx=".7"/><rect x="20" y="10" width="4" height="4" rx=".7"/><rect x="5" y="15" width="4" height="4" rx=".7"/><rect x="20" y="15" width="4" height="4" rx=".7"/><rect x="0" y="20" width="4" height="4" rx=".7"/></g></g>
 </svg>
