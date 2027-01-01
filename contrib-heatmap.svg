@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 365" width="860" height="365" role="img" aria-labelledby="title desc" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
 <title id="title">GitHub contribution activity</title>
 <desc id="desc">2026-01-02 to 2027-01-01. 1,468 contributions across 263 days. Current streak 18 days. Longest streak 145 days. Peak week 423 contributions.</desc>
-<style>@keyframes reveal{from{opacity:.68}to{opacity:1}}@media (prefers-reduced-motion:no-preference){.week{animation:reveal .35s ease-out both}}</style>
+<style>@keyframes trace{0%,6%,100%{opacity:0}1%{opacity:1}}@media (prefers-reduced-motion:no-preference){.marker{animation:trace 6s ease-out infinite}}</style>
 <rect x=".5" y=".5" width="859" height="364" rx="12" fill="#09140d" stroke="#193322"/>
 <text x="56" y="36" font-size="18" fill="#e6f4ea" text-anchor="start" font-weight="700">Activity</text>
 <text x="159" y="36" font-size="14" fill="#95b8a0" text-anchor="start" font-weight="400">git shortlog</text>
@@ -32,13 +32,15 @@
 <text x="21" y="244" font-size="13" fill="#95b8a0" text-anchor="start" font-weight="400">M</text>
 <text x="21" y="274" font-size="13" fill="#95b8a0" text-anchor="start" font-weight="400">W</text>
 <text x="21" y="304" font-size="13" fill="#95b8a0" text-anchor="start" font-weight="400">F</text>
-<g class="week" style="animation-delay:0ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:0ms" d="M39 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="40" y="204" width="12" height="1" rx="1" fill="#39d353"><title>11 this week</title></rect>
 <rect x="40" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <text x="40" y="343" font-size="13" fill="#95b8a0" text-anchor="start" font-weight="400">Jan</text>
 <rect x="40" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:10ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:85ms" d="M54 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="55" y="203" width="12" height="2" rx="1" fill="#39d353"><title>21 this week</title></rect>
 <rect x="55" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="55" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -48,7 +50,8 @@
 <rect x="55" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="55" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:20ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:170ms" d="M69 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="70" y="201" width="12" height="4" rx="1" fill="#39d353"><title>38 this week</title></rect>
 <rect x="70" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="70" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -58,7 +61,8 @@
 <rect x="70" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="70" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:30ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:255ms" d="M84 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="85" y="201" width="12" height="4" rx="1" fill="#39d353"><title>40 this week</title></rect>
 <rect x="85" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="85" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -68,7 +72,8 @@
 <rect x="85" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="85" y="309" width="12" height="12" rx="2" fill="#006d32"/>
 </g>
-<g class="week" style="animation-delay:40ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:340ms" d="M99 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="100" y="202" width="12" height="3" rx="1" fill="#39d353"><title>32 this week</title></rect>
 <rect x="100" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="100" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -78,7 +83,8 @@
 <rect x="100" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="100" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:50ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:425ms" d="M114 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="115" y="202" width="12" height="3" rx="1" fill="#39d353"><title>25 this week</title></rect>
 <rect x="115" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <text x="115" y="343" font-size="13" fill="#95b8a0" text-anchor="start" font-weight="400">Feb</text>
@@ -89,7 +95,8 @@
 <rect x="115" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="115" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:60ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:510ms" d="M129 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="130" y="203" width="12" height="2" rx="1" fill="#39d353"><title>19 this week</title></rect>
 <rect x="130" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="130" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -99,7 +106,8 @@
 <rect x="130" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="130" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:70ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:595ms" d="M144 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="145" y="204" width="12" height="1" rx="1" fill="#39d353"><title>14 this week</title></rect>
 <rect x="145" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="145" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -109,7 +117,8 @@
 <rect x="145" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="145" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:80ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:680ms" d="M159 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="160" y="201" width="12" height="4" rx="1" fill="#39d353"><title>39 this week</title></rect>
 <rect x="160" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="160" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -119,7 +128,8 @@
 <rect x="160" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="160" y="309" width="12" height="12" rx="2" fill="#006d32"/>
 </g>
-<g class="week" style="animation-delay:90ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:765ms" d="M174 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="175" y="201" width="12" height="4" rx="1" fill="#39d353"><title>40 this week</title></rect>
 <rect x="175" y="219" width="12" height="12" rx="2" fill="#006d32"/>
 <text x="175" y="343" font-size="13" fill="#95b8a0" text-anchor="start" font-weight="400">Mar</text>
@@ -130,7 +140,8 @@
 <rect x="175" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="175" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:100ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:850ms" d="M189 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="190" y="202" width="12" height="3" rx="1" fill="#39d353"><title>27 this week</title></rect>
 <rect x="190" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="190" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -140,7 +151,8 @@
 <rect x="190" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="190" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:110ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:935ms" d="M204 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="205" y="202" width="12" height="3" rx="1" fill="#39d353"><title>25 this week</title></rect>
 <rect x="205" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="205" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -150,7 +162,8 @@
 <rect x="205" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="205" y="309" width="12" height="12" rx="2" fill="#006d32"/>
 </g>
-<g class="week" style="animation-delay:120ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:1020ms" d="M219 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="220" y="204" width="12" height="1" rx="1" fill="#39d353"><title>14 this week</title></rect>
 <rect x="220" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="220" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -160,7 +173,8 @@
 <rect x="220" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="220" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:130ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:1105ms" d="M234 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="235" y="203" width="12" height="2" rx="1" fill="#39d353"><title>19 this week</title></rect>
 <rect x="235" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="235" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -171,7 +185,8 @@
 <rect x="235" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="235" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:140ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:1190ms" d="M249 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="250" y="203" width="12" height="2" rx="1" fill="#39d353"><title>15 this week</title></rect>
 <rect x="250" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="250" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -181,7 +196,8 @@
 <rect x="250" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="250" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:150ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:1275ms" d="M264 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="265" y="204" width="12" height="1" rx="1" fill="#39d353"><title>10 this week</title></rect>
 <rect x="265" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="265" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -191,7 +207,8 @@
 <rect x="265" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="265" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:160ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:1360ms" d="M279 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="280" y="204" width="12" height="1" rx="1" fill="#39d353"><title>9 this week</title></rect>
 <rect x="280" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="280" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -201,7 +218,8 @@
 <rect x="280" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="280" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:170ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:1445ms" d="M294 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="295" y="204" width="12" height="1" rx="1" fill="#39d353"><title>9 this week</title></rect>
 <rect x="295" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="295" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -212,7 +230,8 @@
 <text x="295" y="343" font-size="13" fill="#95b8a0" text-anchor="start" font-weight="400">May</text>
 <rect x="295" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:180ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:1530ms" d="M309 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="310" y="204" width="12" height="1" rx="1" fill="#39d353"><title>9 this week</title></rect>
 <rect x="310" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="310" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -222,7 +241,8 @@
 <rect x="310" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="310" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:190ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:1615ms" d="M324 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="325" y="204" width="12" height="1" rx="1" fill="#39d353"><title>8 this week</title></rect>
 <rect x="325" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="325" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -232,7 +252,8 @@
 <rect x="325" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="325" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:200ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:1700ms" d="M339 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="340" y="204" width="12" height="1" rx="1" fill="#39d353"><title>10 this week</title></rect>
 <rect x="340" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="340" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -242,7 +263,8 @@
 <rect x="340" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="340" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:210ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:1785ms" d="M354 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="355" y="204" width="12" height="1" rx="1" fill="#39d353"><title>3 this week</title></rect>
 <rect x="355" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="355" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -252,7 +274,8 @@
 <rect x="355" y="294" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="355" y="309" width="12" height="12" rx="2" fill="#102218"/>
 </g>
-<g class="week" style="animation-delay:220ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:1870ms" d="M369 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="370" y="219" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="370" y="234" width="12" height="12" rx="2" fill="#102218"/>
 <text x="370" y="343" font-size="13" fill="#95b8a0" text-anchor="start" font-weight="400">Jun</text>
@@ -262,7 +285,8 @@
 <rect x="370" y="294" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="370" y="309" width="12" height="12" rx="2" fill="#102218"/>
 </g>
-<g class="week" style="animation-delay:230ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:1955ms" d="M384 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="385" y="219" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="385" y="234" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="385" y="249" width="12" height="12" rx="2" fill="#102218"/>
@@ -271,7 +295,8 @@
 <rect x="385" y="294" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="385" y="309" width="12" height="12" rx="2" fill="#102218"/>
 </g>
-<g class="week" style="animation-delay:240ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:2040ms" d="M399 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="400" y="219" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="400" y="234" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="400" y="249" width="12" height="12" rx="2" fill="#102218"/>
@@ -280,7 +305,8 @@
 <rect x="400" y="294" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="400" y="309" width="12" height="12" rx="2" fill="#102218"/>
 </g>
-<g class="week" style="animation-delay:250ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:2125ms" d="M414 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="415" y="219" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="415" y="234" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="415" y="249" width="12" height="12" rx="2" fill="#102218"/>
@@ -289,7 +315,8 @@
 <rect x="415" y="294" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="415" y="309" width="12" height="12" rx="2" fill="#102218"/>
 </g>
-<g class="week" style="animation-delay:260ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:2210ms" d="M429 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="430" y="204" width="12" height="1" rx="1" fill="#39d353"><title>14 this week</title></rect>
 <rect x="430" y="219" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="430" y="234" width="12" height="12" rx="2" fill="#102218"/>
@@ -300,7 +327,8 @@
 <rect x="430" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="430" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:270ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:2295ms" d="M444 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="445" y="204" width="12" height="1" rx="1" fill="#39d353"><title>3 this week</title></rect>
 <rect x="445" y="219" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="445" y="234" width="12" height="12" rx="2" fill="#102218"/>
@@ -310,7 +338,8 @@
 <rect x="445" y="294" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="445" y="309" width="12" height="12" rx="2" fill="#102218"/>
 </g>
-<g class="week" style="animation-delay:280ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:2380ms" d="M459 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="460" y="204" width="12" height="1" rx="1" fill="#39d353"><title>12 this week</title></rect>
 <rect x="460" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="460" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -320,7 +349,8 @@
 <rect x="460" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="460" y="309" width="12" height="12" rx="2" fill="#102218"/>
 </g>
-<g class="week" style="animation-delay:290ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:2465ms" d="M474 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="475" y="204" width="12" height="1" rx="1" fill="#39d353"><title>6 this week</title></rect>
 <rect x="475" y="219" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="475" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -330,7 +360,8 @@
 <rect x="475" y="294" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="475" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:300ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:2550ms" d="M489 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="490" y="202" width="12" height="3" rx="1" fill="#39d353"><title>30 this week</title></rect>
 <rect x="490" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="490" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -341,7 +372,8 @@
 <rect x="490" y="309" width="12" height="12" rx="2" fill="#102218"/>
 <text x="490" y="343" font-size="13" fill="#95b8a0" text-anchor="start" font-weight="400">Aug</text>
 </g>
-<g class="week" style="animation-delay:310ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:2635ms" d="M504 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="505" y="219" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="505" y="234" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="505" y="249" width="12" height="12" rx="2" fill="#102218"/>
@@ -350,7 +382,8 @@
 <rect x="505" y="294" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="505" y="309" width="12" height="12" rx="2" fill="#102218"/>
 </g>
-<g class="week" style="animation-delay:320ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:2720ms" d="M519 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="520" y="219" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="520" y="234" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="520" y="249" width="12" height="12" rx="2" fill="#102218"/>
@@ -359,7 +392,8 @@
 <rect x="520" y="294" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="520" y="309" width="12" height="12" rx="2" fill="#102218"/>
 </g>
-<g class="week" style="animation-delay:330ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:2805ms" d="M534 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="535" y="219" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="535" y="234" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="535" y="249" width="12" height="12" rx="2" fill="#102218"/>
@@ -368,7 +402,8 @@
 <rect x="535" y="294" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="535" y="309" width="12" height="12" rx="2" fill="#102218"/>
 </g>
-<g class="week" style="animation-delay:340ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:2890ms" d="M549 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="550" y="219" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="550" y="234" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="550" y="249" width="12" height="12" rx="2" fill="#102218"/>
@@ -377,7 +412,8 @@
 <rect x="550" y="294" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="550" y="309" width="12" height="12" rx="2" fill="#102218"/>
 </g>
-<g class="week" style="animation-delay:350ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:2975ms" d="M564 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="565" y="219" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="565" y="234" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="565" y="249" width="12" height="12" rx="2" fill="#102218"/>
@@ -387,7 +423,8 @@
 <rect x="565" y="294" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="565" y="309" width="12" height="12" rx="2" fill="#102218"/>
 </g>
-<g class="week" style="animation-delay:360ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:3060ms" d="M579 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="580" y="204" width="12" height="1" rx="1" fill="#39d353"><title>8 this week</title></rect>
 <rect x="580" y="219" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="580" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -397,7 +434,8 @@
 <rect x="580" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="580" y="309" width="12" height="12" rx="2" fill="#102218"/>
 </g>
-<g class="week" style="animation-delay:370ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:3145ms" d="M594 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="595" y="202" width="12" height="3" rx="1" fill="#39d353"><title>32 this week</title></rect>
 <rect x="595" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="595" y="234" width="12" height="12" rx="2" fill="#006d32"/>
@@ -407,7 +445,8 @@
 <rect x="595" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="595" y="309" width="12" height="12" rx="2" fill="#006d32"/>
 </g>
-<g class="week" style="animation-delay:380ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:3230ms" d="M609 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="610" y="202" width="12" height="3" rx="1" fill="#39d353"><title>31 this week</title></rect>
 <rect x="610" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="610" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -417,7 +456,8 @@
 <rect x="610" y="294" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="610" y="309" width="12" height="12" rx="2" fill="#102218"/>
 </g>
-<g class="week" style="animation-delay:390ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:3315ms" d="M624 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="625" y="203" width="12" height="2" rx="1" fill="#39d353"><title>20 this week</title></rect>
 <rect x="625" y="219" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="625" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -428,7 +468,8 @@
 <rect x="625" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="625" y="309" width="12" height="12" rx="2" fill="#102218"/>
 </g>
-<g class="week" style="animation-delay:400ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:3400ms" d="M639 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="640" y="202" width="12" height="3" rx="1" fill="#39d353"><title>26 this week</title></rect>
 <rect x="640" y="219" width="12" height="12" rx="2" fill="#102218"/>
 <rect x="640" y="234" width="12" height="12" rx="2" fill="#102218"/>
@@ -438,7 +479,8 @@
 <rect x="640" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="640" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:410ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:3485ms" d="M654 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="655" y="202" width="12" height="3" rx="1" fill="#39d353"><title>27 this week</title></rect>
 <rect x="655" y="219" width="12" height="12" rx="2" fill="#006d32"/>
 <rect x="655" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -448,7 +490,8 @@
 <rect x="655" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="655" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:420ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:3570ms" d="M669 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="670" y="202" width="12" height="3" rx="1" fill="#39d353"><title>32 this week</title></rect>
 <rect x="670" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="670" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -458,7 +501,8 @@
 <rect x="670" y="294" width="12" height="12" rx="2" fill="#006d32"/>
 <rect x="670" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:430ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:3655ms" d="M684 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="685" y="196" width="12" height="9" rx="1" fill="#39d353"><title>86 this week</title></rect>
 <rect x="685" y="219" width="12" height="12" rx="2" fill="#39d353"/>
 <rect x="685" y="234" width="12" height="12" rx="2" fill="#006d32"/>
@@ -468,7 +512,8 @@
 <rect x="685" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="685" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:440ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:3740ms" d="M699 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="700" y="204" width="12" height="1" rx="1" fill="#39d353"><title>13 this week</title></rect>
 <rect x="700" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <text x="700" y="343" font-size="13" fill="#95b8a0" text-anchor="start" font-weight="400">Nov</text>
@@ -479,7 +524,8 @@
 <rect x="700" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="700" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:450ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:3825ms" d="M714 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="715" y="202" width="12" height="3" rx="1" fill="#39d353"><title>24 this week</title></rect>
 <rect x="715" y="219" width="12" height="12" rx="2" fill="#006d32"/>
 <rect x="715" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -489,7 +535,8 @@
 <rect x="715" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="715" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:460ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:3910ms" d="M729 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="730" y="202" width="12" height="3" rx="1" fill="#39d353"><title>28 this week</title></rect>
 <rect x="730" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="730" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -499,7 +546,8 @@
 <rect x="730" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="730" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:470ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:3995ms" d="M744 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="745" y="197" width="12" height="8" rx="1" fill="#39d353"><title>77 this week</title></rect>
 <rect x="745" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="745" y="234" width="12" height="12" rx="2" fill="#006d32"/>
@@ -509,7 +557,8 @@
 <rect x="745" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="745" y="309" width="12" height="12" rx="2" fill="#006d32"/>
 </g>
-<g class="week" style="animation-delay:480ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:4080ms" d="M759 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="760" y="198" width="12" height="7" rx="1" fill="#39d353"><title>69 this week</title></rect>
 <rect x="760" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="760" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -520,7 +569,8 @@
 <rect x="760" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="760" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:490ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:4165ms" d="M774 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="775" y="203" width="12" height="2" rx="1" fill="#39d353"><title>15 this week</title></rect>
 <rect x="775" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="775" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -530,7 +580,8 @@
 <rect x="775" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="775" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:500ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:4250ms" d="M789 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="790" y="203" width="12" height="2" rx="1" fill="#39d353"><title>20 this week</title></rect>
 <rect x="790" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="790" y="234" width="12" height="12" rx="2" fill="#102218"/>
@@ -540,7 +591,8 @@
 <rect x="790" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="790" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:510ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:4335ms" d="M804 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="805" y="201" width="12" height="4" rx="1" fill="#39d353"><title>35 this week</title></rect>
 <rect x="805" y="219" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="805" y="234" width="12" height="12" rx="2" fill="#0e4429"/>
@@ -550,7 +602,8 @@
 <rect x="805" y="294" width="12" height="12" rx="2" fill="#0e4429"/>
 <rect x="805" y="309" width="12" height="12" rx="2" fill="#0e4429"/>
 </g>
-<g class="week" style="animation-delay:520ms">
+<g class="week">
+<path class="marker" opacity="0" style="animation-delay:4420ms" d="M819 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>
 <rect x="820" y="160" width="12" height="45" rx="1" fill="#39d353"><title>423 this week</title></rect>
 <rect x="820" y="219" width="12" height="12" rx="2" fill="#39d353"/>
 <rect x="820" y="234" width="12" height="12" rx="2" fill="#39d353"/>

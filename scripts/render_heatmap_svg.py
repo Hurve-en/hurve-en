@@ -40,8 +40,8 @@ def render(days, stats):
         f'<desc id="desc">{first} to {last}. {stats["total"]:,} contributions across '
         f'{stats["active_days"]} days. Current streak {stats["current_streak"]} days. '
         f'Longest streak {stats["longest_streak"]} days. Peak week {peak:,} contributions.</desc>',
-        '<style>@keyframes reveal{from{opacity:.68}to{opacity:1}}'
-        '@media (prefers-reduced-motion:no-preference){.week{animation:reveal .35s ease-out both}}</style>',
+        '<style>@keyframes trace{0%,6%,100%{opacity:0}1%{opacity:1}}'
+        '@media (prefers-reduced-motion:no-preference){.marker{animation:trace 6s ease-out infinite}}</style>',
         '<rect x=".5" y=".5" width="859" height="364" rx="12" fill="#09140d" stroke="#193322"/>',
         label(56, 36, "Activity", 18, INK, weight=700),
         label(159, 36, "git shortlog", 14),
@@ -73,7 +73,10 @@ def render(days, stats):
     last_label = -4
     for col, week in enumerate(weeks):
         x = LEFT + col * PITCH
-        out.append(f'<g class="week" style="animation-delay:{col * 10}ms">')
+        out.append('<g class="week">')
+        # Highlight one column at a time without changing the values or bar heights.
+        out.append(f'<path class="marker" opacity="0" style="animation-delay:{col*85}ms" '
+                   f'd="M{x-1} 217h14v106h-14Z" fill="none" stroke="#8affaa" stroke-width="1.5"/>')
         if weekly[col]:
             height = max(1, round(weekly[col] * 45 / peak))
             out.append(f'<rect x="{x}" y="{205 - height}" width="12" height="{height}" '

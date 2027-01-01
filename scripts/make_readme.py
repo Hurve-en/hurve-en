@@ -37,8 +37,11 @@ def panel(filename, height, title, rows):
  role="img" aria-labelledby="title" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
 <title id="title">{escape(title)}</title>
 <style>
-@keyframes reveal {{from {{opacity:.78}} to {{opacity:1}}}}
-@media (prefers-reduced-motion:no-preference) {{.row {{animation:reveal .4s ease-out backwards}}}}
+@keyframes signal {{
+  0%, 25%, 100% {{fill:#238636}}
+  10% {{fill:#afffc3}}
+}}
+@media (prefers-reduced-motion:no-preference) {{.row rect[fill="#39d353"] {{animation:signal 4s ease-in-out infinite; animation-delay:inherit}}}}
 </style>
 <rect x=".5" y=".5" width="859" height="{height-1}" rx="12" fill="#09140d" stroke="#193322"/>
 {content}
@@ -52,8 +55,8 @@ def about(bio):
             '<path d="M28 52H832 M38 82V190" stroke="#235332" stroke-width="2"/>']
     for i, (key, value) in enumerate(bio.items()):
         y = 87 + i * 36
-        rows.extend([f'<g class="row" style="animation-delay:{100+i*80}ms">',
-                     square(32, y-11, GREEN if i == 0 else "#26a641", 12),
+        rows.extend([f'<g class="row" style="animation-delay:{i*650}ms">',
+                     square(32, y-11, GREEN, 12),
                      label(62, y, key, 17, GREEN), label(182, y, value), "</g>"])
     panel("grid-about.svg", 222, "About Hurveen", rows)
 
@@ -76,7 +79,7 @@ def overview(data):
     for i, (name, count) in enumerate(languages):
         y = 82 + 31 * i
         percent = count / total * 100
-        rows.extend([f'<g class="row" style="animation-delay:{200+i*65}ms">',
+        rows.extend([f'<g class="row" style="animation-delay:{i*400}ms">',
                      label(404, y, name, 15),
                      label(831, y, f"{percent:.1f}%", 15, MUTED, align="end")])
         for j in range(25):

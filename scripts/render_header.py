@@ -54,7 +54,7 @@ def matrix(rows, pitch, gap):
         for x, level in enumerate(row):
             paths[level].append(f"M{x*pitch} {y*pitch}h{side}v{side}h-{side}Z")
     return "\n".join(
-        f'<path fill="{GREENS[i]}" style="animation-delay:{i*50}ms" d="{"".join(cells)}"/>'
+        f'<path fill="{GREENS[i]}" d="{"".join(cells)}"/>'
         for i, cells in enumerate(paths) if cells
     )
 
@@ -66,7 +66,11 @@ def main():
     username = escape(profile["username"])
     handle = escape(profile["handle"])
     if set(name) <= TYPE.keys() and len(name) <= 7:
-        title = matrix(wordmark(name), 13, 2)
+        title = "".join(
+            f'<g transform="translate({i*78} 0)"><g class="letter" '
+            f'style="animation-delay:{i*135}ms">{matrix(wordmark(c), 13, 2)}</g></g>'
+            for i, c in enumerate(name)
+        )
     else:
         title = f'<text y="80" font-weight="bold" font-size="80" fill="#39d353">{escape(name)}</text>'
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="280" viewBox="0 0 860 280" role="img" aria-labelledby="title">
@@ -74,17 +78,34 @@ def main():
 <style>
 text {{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}}
 @media (prefers-reduced-motion: no-preference) {{
-  @keyframes reveal {{ from {{opacity:.78}} to {{opacity:1}} }}
-  .pixels path {{animation:reveal .55s ease-out backwards}}
+  @keyframes wave {{
+    0%, 20%, 100% {{transform:translateY(0)}}
+    9% {{transform:translateY(-9px)}}
+  }}
+  @keyframes scan {{
+    0%, 70%, 100% {{opacity:0; transform:translateY(0)}}
+    6% {{opacity:1}}
+    61% {{opacity:1; transform:translateY(220px)}}
+    69% {{opacity:0; transform:translateY(238px)}}
+  }}
+  @keyframes blink {{50% {{opacity:0}}}}
+  .letter {{animation:wave 4s ease-in-out infinite}}
+  .scan {{animation:scan 5s linear infinite}}
+  .cursor {{animation:blink 1.2s steps(1) infinite}}
 }}
 </style>
 <rect x=".5" y=".5" width="859" height="279" rx="12" fill="#09140d" stroke="#193322"/>
-<g class="pixels" transform="translate(22 21)">
+<g transform="translate(22 21)">
 {matrix(portrait(), 6, 1)}
+<g class="scan" opacity="0" fill="#8affaa">
+<path d="M0 0H239" stroke="#7bff95" stroke-width="2" stroke-dasharray="5 1"/>
+<path d="M0 -4H239" stroke="#39d353" stroke-width="4" stroke-dasharray="5 1" opacity=".45"/>
+</g>
 </g>
 <g transform="translate(300 0)">
 <text y="51" font-size="16" fill="#95b8a0">~/{handle} $ whoami</text>
-<g class="pixels" transform="translate(0 73)">
+<rect class="cursor" x="{(len(profile['handle'])+11)*10}" y="37" width="9" height="16" fill="#39d353"/>
+<g transform="translate(0 73)">
 {title}
 </g>
 <text y="208" font-size="18" font-weight="bold" fill="#e6f4ea">{headline}</text>

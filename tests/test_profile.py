@@ -66,4 +66,7 @@ class ProfileTests(unittest.TestCase):
             svg = ElementTree.parse(ROOT / file).getroot()
             self.assertEqual(svg.get("width"), "860")
             self.assertTrue(svg.findtext("{*}title"))
-            self.assertIn("prefers-reduced-motion", svg.findtext("{*}style"))
+            css = svg.findtext("{*}style")
+            self.assertRegex(css, r"prefers-reduced-motion:\s*no-preference")
+            self.assertIn("infinite", css)
+            self.assertNotIn("animation:", css.split("@media")[0])

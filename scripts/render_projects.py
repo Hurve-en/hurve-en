@@ -64,11 +64,17 @@ ICONS = {
 
 
 def pixel_art(slug):
+    # A ripple from the map pin, a left-to-right code sweep, or a vertical leaf scan.
+    phase = {
+        "aha": lambda x, y: round(((x - 7)**2 + (y - 5)**2)**0.5 * 145),
+        "bytebound": lambda x, y: x * 105,
+        "cebucleanai": lambda x, y: y * 110,
+    }[slug]
     cells = []
     for y, row in enumerate(ICONS[slug].split()):
         for x, pixel in enumerate(row):
             level = 0 if pixel == "." else int(pixel)
-            motion = f' class="lit" style="animation-delay:{(x+y)*16}ms"' if level else ""
+            motion = f' class="lit" style="animation-delay:{phase(x, y)}ms"' if level else ""
             cells.append(
                 f'<rect x="{x*7}" y="{y*7}" width="6" height="6" rx="1" '
                 f'fill="{COLORS[level]}"{motion}/>'
@@ -89,8 +95,12 @@ def render(project):
 <desc id="description">{description} {stack}</desc>
 <style>
 @media (prefers-reduced-motion: no-preference) {{
-  .lit {{ animation: reveal .32s ease-out backwards; }}
-  @keyframes reveal {{ from {{ opacity: .65; }} to {{ opacity: 1; }} }}
+  .lit {{ animation: sweep 3.4s ease-in-out infinite; }}
+  @keyframes sweep {{
+    0%, 26%, 100% {{ opacity: 1; }}
+    7% {{ opacity: .4; }}
+    14% {{ opacity: 1; fill: #bcffcc; }}
+  }}
 }}
 </style>
 <rect x=".5" y=".5" width="859" height="143" rx="12" fill="#09140d" stroke="#193322"/>
