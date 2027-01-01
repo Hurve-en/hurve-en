@@ -10,7 +10,7 @@
       ],
       [
         "Aim",
-        "Full-stack -> senior engineer"
+        "Full-stack development + AI engineering"
       ],
       [
         "Stack",
@@ -40,9 +40,10 @@
   },
   "name": "Hurveen",
   "bio": {
-    "focus": "I build web and mobile apps for everyday problems.",
+    "focus": "I build web and mobile apps and explore on-device AI.",
     "web": "TypeScript · Next.js · Node.js · PostgreSQL",
     "mobile": "React Native · Expo · SQLite",
-    "exploring": "On-device AI and routing for group meetups in Cebu."
-  }
+    "exploring": "Image classification with ONNX Runtime and Python."
+  },
+  "headline": "Aspiring full-stack developer and AI engineer"
 }

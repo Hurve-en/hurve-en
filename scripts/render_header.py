@@ -62,6 +62,7 @@ def matrix(rows, pitch, gap):
 def main():
     profile = json.loads((ROOT / "profile.json").read_text())
     name = profile["name"]
+    headline = escape(profile["headline"])
     username = escape(profile["username"])
     handle = escape(profile["handle"])
     if set(name) <= TYPE.keys() and len(name) <= 7:
@@ -69,7 +70,7 @@ def main():
     else:
         title = f'<text y="80" font-weight="bold" font-size="80" fill="#39d353">{escape(name)}</text>'
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="280" viewBox="0 0 860 280" role="img" aria-labelledby="title">
-<title id="title">{escape(name)} (@{username}) — CS student · Full-stack developer</title>
+<title id="title">{escape(name)} (@{username}) — CS student · {headline}</title>
 <style>
 text {{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}}
 @media (prefers-reduced-motion: no-preference) {{
@@ -86,8 +87,8 @@ text {{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}}
 <g class="pixels" transform="translate(0 73)">
 {title}
 </g>
-<text y="208" font-size="23" font-weight="bold" fill="#e6f4ea">CS student · Full-stack developer</text>
-<text y="243" font-size="18" fill="#39d353">@{username}</text>
+<text y="208" font-size="18" font-weight="bold" fill="#e6f4ea">{headline}</text>
+<text y="243" font-size="18" fill="#39d353">CS student · @{username}</text>
 </g>
 </svg>
 """

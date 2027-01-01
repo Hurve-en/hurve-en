@@ -12,7 +12,7 @@
 <g class="row" style="animation-delay:100ms">
 <rect x="32" y="76" width="12" height="12" rx="1" fill="#39d353"/>
 <text x="62" y="87" fill="#39d353" text-anchor="start" font-size="17" font-weight="400">focus</text>
-<text x="182" y="87" fill="#e6f4ea" text-anchor="start" font-size="17" font-weight="400">I build web and mobile apps for everyday problems.</text>
+<text x="182" y="87" fill="#e6f4ea" text-anchor="start" font-size="17" font-weight="400">I build web and mobile apps and explore on-device AI.</text>
 </g>
 <g class="row" style="animation-delay:180ms">
 <rect x="32" y="112" width="12" height="12" rx="1" fill="#26a641"/>
@@ -27,6 +27,6 @@
 <g class="row" style="animation-delay:340ms">
 <rect x="32" y="184" width="12" height="12" rx="1" fill="#26a641"/>
 <text x="62" y="195" fill="#39d353" text-anchor="start" font-size="17" font-weight="400">exploring</text>
-<text x="182" y="195" fill="#e6f4ea" text-anchor="start" font-size="17" font-weight="400">On-device AI and routing for group meetups in Cebu.</text>
+<text x="182" y="195" fill="#e6f4ea" text-anchor="start" font-size="17" font-weight="400">Image classification with ONNX Runtime and Python.</text>
 </g>
 </svg>

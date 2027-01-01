@@ -2,7 +2,7 @@
   "title": "about.sh",
   "tiles": [
     { "label": "$ studying",   "big": "3rd",          "unit": "year",      "sub": "Computer Science" },
-    { "label": "$ aiming for", "big": "Senior",       "unit": "",          "sub": "full-stack engineer" },
+    { "label": "$ aiming for", "big": "Full-stack",       "unit": "",          "sub": "development + AI engineering" },
     { "label": "$ focus",      "big": "Web + mobile", "unit": "",          "sub": "backend and databases" },
     { "label": "$ auth",       "big": "JWT",          "unit": "",          "sub": "role-based middleware" },
     { "label": "$ languages",  "big": "5",            "unit": "languages", "sub": "TS · JS · PHP · Python · C++" },
