@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="222" viewBox="0 0 860 222"
+ role="img" aria-labelledby="title" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<title id="title">About Hurveen</title>
+<style>
+@keyframes reveal {from {opacity:.78} to {opacity:1}}
+@media (prefers-reduced-motion:no-preference) {.row {animation:reveal .4s ease-out backwards}}
+</style>
+<rect x=".5" y=".5" width="859" height="221" rx="12" fill="#09140d" stroke="#193322"/>
+<rect x="28" y="23" width="6" height="6" rx="1" fill="#006d32"/><rect x="36" y="23" width="6" height="6" rx="1" fill="#39d353"/><rect x="44" y="23" width="6" height="6" rx="1" fill="#0e4429"/><rect x="28" y="31" width="6" height="6" rx="1" fill="#26a641"/><rect x="36" y="31" width="6" height="6" rx="1" fill="#006d32"/><rect x="44" y="31" width="6" height="6" rx="1" fill="#39d353"/><text x="56" y="36" fill="#e6f4ea" text-anchor="start" font-size="18" font-weight="700">About</text>
+<text x="126" y="36" fill="#95b8a0" text-anchor="start" font-size="14" font-weight="400">git log --graph</text>
+<path d="M28 52H832 M38 82V190" stroke="#235332" stroke-width="2"/>
+<g class="row" style="animation-delay:100ms">
+<rect x="32" y="76" width="12" height="12" rx="1" fill="#39d353"/>
+<text x="62" y="87" fill="#39d353" text-anchor="start" font-size="17" font-weight="400">focus</text>
+<text x="182" y="87" fill="#e6f4ea" text-anchor="start" font-size="17" font-weight="400">I build web and mobile apps for everyday problems.</text>
+</g>
+<g class="row" style="animation-delay:180ms">
+<rect x="32" y="112" width="12" height="12" rx="1" fill="#26a641"/>
+<text x="62" y="123" fill="#39d353" text-anchor="start" font-size="17" font-weight="400">web</text>
+<text x="182" y="123" fill="#e6f4ea" text-anchor="start" font-size="17" font-weight="400">TypeScript · Next.js · Node.js · PostgreSQL</text>
+</g>
+<g class="row" style="animation-delay:260ms">
+<rect x="32" y="148" width="12" height="12" rx="1" fill="#26a641"/>
+<text x="62" y="159" fill="#39d353" text-anchor="start" font-size="17" font-weight="400">mobile</text>
+<text x="182" y="159" fill="#e6f4ea" text-anchor="start" font-size="17" font-weight="400">React Native · Expo · SQLite</text>
+</g>
+<g class="row" style="animation-delay:340ms">
+<rect x="32" y="184" width="12" height="12" rx="1" fill="#26a641"/>
+<text x="62" y="195" fill="#39d353" text-anchor="start" font-size="17" font-weight="400">exploring</text>
+<text x="182" y="195" fill="#e6f4ea" text-anchor="start" font-size="17" font-weight="400">On-device AI and routing for group meetups in Cebu.</text>
+</g>
+</svg>

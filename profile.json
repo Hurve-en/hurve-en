@@ -38,5 +38,11 @@
       ]
     ]
   },
-  "name": "Hurveen"
+  "name": "Hurveen",
+  "bio": {
+    "focus": "I build web and mobile apps for everyday problems.",
+    "web": "TypeScript · Next.js · Node.js · PostgreSQL",
+    "mobile": "React Native · Expo · SQLite",
+    "exploring": "On-device AI and routing for group meetups in Cebu."
+  }
 }

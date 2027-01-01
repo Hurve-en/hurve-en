@@ -1,0 +1,24 @@
+[
+  {
+    "slug": "aha",
+    "name": "AHA",
+    "status": "In development",
+    "url": "https://github.com/Hurve-en/aha",
+    "description": "Pick a Cebu meetup spot by travel time, budget and interests.",
+    "stack": ["Expo", "Supabase", "PostgreSQL", "OSRM"]
+  },
+  {
+    "slug": "bytebound",
+    "name": "Bytebound",
+    "url": "https://github.com/Hurve-en/bytebound",
+    "description": "Run coding exercises and get feedback in your browser.",
+    "stack": ["TypeScript", "Pyodide", "QuickJS", "sql.js"]
+  },
+  {
+    "slug": "cebucleanai",
+    "name": "CebuCleanAI",
+    "url": "https://github.com/Hurve-en/cita-cebu-clean-ai",
+    "description": "Identify waste from a photo using AI that runs on your phone.",
+    "stack": ["React Native", "Expo", "ONNX Runtime", "SQLite"]
+  }
+]

@@ -1,0 +1,69 @@
+import json
+import re
+import unittest
+from datetime import date, timedelta
+from pathlib import Path
+from xml.etree import ElementTree
+
+from scripts.fetch_contributions import compute_stats, last_year, parse_calendar
+from scripts.fetch_repositories import summarize
+from scripts.render_heatmap_svg import render
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def calendar(counts):
+    return [{"date": (date(2026, 1, 1) + timedelta(days=i)).isoformat(),
+             "count": n, "level": int(bool(n))} for i, n in enumerate(counts)]
+
+
+class ProfileTests(unittest.TestCase):
+    def test_window_and_streaks(self):
+        days = last_year(calendar([4] * 369 + [0]))
+        self.assertEqual(len(days), 365)
+        stats = compute_stats(days)
+        self.assertEqual(stats["active_days"], 364)
+        self.assertEqual(stats["total"], 1456)
+        self.assertEqual(stats["current_streak"], 364)
+        self.assertEqual(stats["longest_streak"], 364)
+        self.assertEqual(compute_stats(calendar([1, 0, 0]))["current_streak"], 0)
+
+    def test_bad_data_rejected(self):
+        with self.assertRaises(ValueError):
+            last_year(calendar([0] * 364))
+        days = calendar([1] * 365)
+        days[19] = days[20]
+        with self.assertRaises(ValueError):
+            last_year(days)
+        with self.assertRaises(ValueError):
+            parse_calendar('<td data-date="2026-01-01"></td>')
+
+    def test_graph_all_weekday_offsets(self):
+        for i in range(7):
+            days = last_year(calendar([0] * (365 + i)))
+            svg = ElementTree.fromstring(render(days, compute_stats(days)))
+            weeks = svg.findall('.//{*}g[@class="week"]')
+            self.assertEqual(len(weeks), 53)
+            self.assertEqual(sum(len(w.findall("{*}rect")) for w in weeks), 365)
+
+    def test_language_aggregation(self):
+        repo = {"stargazerCount": 2, "languages": {"pageInfo": {"hasNextPage": False},
+                "edges": [{"size": 17, "node": {"name": "Python"}}]}}
+        self.assertEqual(summarize([repo, repo]),
+                         {"repositories": 2, "stars": 4, "bytes": {"Python": 34}})
+        with self.assertRaises(ValueError):
+            summarize([])
+
+    def test_generated_assets(self):
+        data = json.loads((ROOT / "data/contributions.json").read_text())
+        self.assertEqual(data["stats"], compute_stats(last_year(data["days"])))
+        readme = (ROOT / "README.md").read_text()
+        files = re.findall(r'<img src="./([^"]+)" width="860" alt="[^"]+"', readme)
+        self.assertEqual(len(files), 7)
+        self.assertEqual(files[-3:], ["projects/aha.svg", "projects/bytebound.svg",
+                                     "projects/cebucleanai.svg"])
+        for file in files:
+            svg = ElementTree.parse(ROOT / file).getroot()
+            self.assertEqual(svg.get("width"), "860")
+            self.assertTrue(svg.findtext("{*}title"))
+            self.assertIn("prefers-reduced-motion", svg.findtext("{*}style"))

@@ -28,10 +28,27 @@ def parse_calendar(html: str) -> list[dict]:
     for td in soup.find_all("td", attrs={"data-date": True}):
         text = tips.get(td.get("id"), "")
         m = COUNT_RE.match(text)
-        count = 0 if (not m or m.group(1).lower() == "no") else int(m.group(1).replace(",", ""))
-        days.append({"date": td["data-date"], "count": count, "level": int(td.get("data-level", 0))})
+        if not m:
+            raise ValueError(f"Missing contribution count for {td['data-date']}")
+        count = 0 if m.group(1).lower() == "no" else int(m.group(1).replace(",", ""))
+        level = int(td.get("data-level", -1))
+        if level not in range(5) or bool(count) != bool(level):
+            raise ValueError(f"Invalid contribution level for {td['data-date']}")
+        days.append({"date": td["data-date"], "count": count, "level": level})
     days.sort(key=lambda d: d["date"])
     return days
+
+
+def last_year(days: list[dict]) -> list[dict]:
+    """Remove GitHub's extra leading cells and reject incomplete calendars."""
+    window = days[-365:]
+    if len(window) != 365:
+        raise ValueError(f"Expected 365 days, got {len(window)}")
+    first = date.fromisoformat(window[0]["date"])
+    for index, day in enumerate(window):
+        if date.fromisoformat(day["date"]) != first + timedelta(days=index):
+            raise ValueError(f"Gap or duplicate at {day['date']}")
+    return window
 
 
 def compute_stats(days: list[dict]) -> dict:
@@ -63,7 +80,8 @@ def compute_stats(days: list[dict]) -> dict:
     for d in days:
         months[d["date"][:7]] = months.get(d["date"][:7], 0) + d["count"]
 
-    return {"total": total, "current_streak": cur, "longest_streak": longest,
+    return {"total": total, "active_days": sum(c > 0 for c in counts.values()),
+            "current_streak": cur, "longest_streak": longest,
             "best_day": {"date": best["date"], "count": best["count"]}, "monthly": months}
 
 
@@ -79,9 +97,10 @@ def main() -> int:
         timeout=30,
     )
     resp.raise_for_status()
-    days = parse_calendar(resp.text)
-    if len(days) < 300:
-        print(f"Parsed only {len(days)} days; GitHub's markup probably changed. Refusing to write.", file=sys.stderr)
+    try:
+        days = last_year(parse_calendar(resp.text))
+    except ValueError as exc:
+        print(f"Invalid GitHub calendar: {exc}. Refusing to write.", file=sys.stderr)
         return 1
 
     out = {"username": username, "days": days, "stats": compute_stats(days)}

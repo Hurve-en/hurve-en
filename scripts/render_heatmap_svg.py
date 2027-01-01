@@ -1,89 +1,100 @@
 #!/usr/bin/env python3
-"""Render data/contributions.json as an animated 53x7 heatmap SVG.
-
-Boxes slide in diagonally once on load (CSS keyframes, fill-mode both) and then
-freeze; no looping. Output: contrib-heatmap.svg
-"""
+"""Render aligned weekly totals and a daily contribution grid from the same year."""
 import json
-from datetime import date, datetime, timedelta, timezone
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PALETTE = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353", "#69f0a0"]
-W, CELL, GAP = 860, 12, 3
-PITCH = CELL + GAP
-LEFT, TOP = 40, 44
-BG, BORDER, DIM = "#0d1117", "#30363d", "#8b949e"
-MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+PALETTE = ["#102218", "#0e4429", "#006d32", "#26a641", "#39d353"]
+INK, MUTED, ACCENT = "#e6f4ea", "#95b8a0", PALETTE[-1]
+PITCH, LEFT, TOP = 15, 40, 219
 
 
-def level_for(d: dict, top: int) -> int:
-    lv = d["level"]
-    return 5 if lv == 4 and top > 0 and d["count"] >= 0.8 * top else lv
+def label(x, y, text, size=13, color=MUTED, anchor="start", weight=400):
+    return (f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" '
+            f'text-anchor="{anchor}" font-weight="{weight}">{text}</text>')
 
 
-def main() -> int:
-    data = json.loads((ROOT / "data" / "contributions.json").read_text())
-    days, stats = data["days"], data["stats"]
+def square(x, y, size, level):
+    return (f'<rect x="{x}" y="{y}" width="{size}" height="{size}" '
+            f'rx="2" fill="{PALETTE[level]}"/>')
+
+
+def render(days, stats):
     first = date.fromisoformat(days[0]["date"])
-    start = first - timedelta(days=(first.weekday() + 1) % 7)  # back up to Sunday
-    top = max(d["count"] for d in days)
-    weeks = (date.fromisoformat(days[-1]["date"]) - start).days // 7 + 1
-
-    grid_w = weeks * PITCH - GAP
-    x0 = max(LEFT, (W - grid_w) // 2)
-    height = TOP + 7 * PITCH + 76
+    last = date.fromisoformat(days[-1]["date"])
+    # The fetcher verifies consecutive dates. Pad only the first and final
+    # columns so weekly bars and calendar cells share a Sunday-based axis.
+    offset = (first.weekday() + 1) % 7
+    weeks = [[] for _ in range(53)]
+    for index, day in enumerate(days, start=offset):
+        col, row = divmod(index, 7)
+        weeks[col].append((row, day))
+    weekly = [sum(d["count"] for _, d in week) for week in weeks]
+    peak = max(weekly)
 
     out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {height}" width="{W}" height="{height}" role="img" aria-label="Contribution heatmap">',
-        "<style>.d{opacity:0;animation:s .5s ease-out both}"
-        "@keyframes s{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}"
-        f"text{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;fill:{DIM}}}</style>",
-        f'<rect width="{W}" height="{height}" rx="12" fill="{BG}" stroke="{BORDER}"/>',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 365" width="860" height="365" '
+        'role="img" aria-labelledby="title desc" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">',
+        '<title id="title">GitHub contribution activity</title>',
+        f'<desc id="desc">{first} to {last}. {stats["total"]:,} contributions across '
+        f'{stats["active_days"]} days. Current streak {stats["current_streak"]} days. '
+        f'Longest streak {stats["longest_streak"]} days. Peak week {peak:,} contributions.</desc>',
+        '<style>@keyframes reveal{from{opacity:.68}to{opacity:1}}'
+        '@media (prefers-reduced-motion:no-preference){.week{animation:reveal .35s ease-out both}}</style>',
+        '<rect x=".5" y=".5" width="859" height="364" rx="12" fill="#09140d" stroke="#193322"/>',
+        label(56, 36, "Activity", 18, INK, weight=700),
+        label(159, 36, "git shortlog", 14),
+        label(831, 36, f"{first:%d %b %Y} – {last:%d %b %Y}", 14, anchor="end"),
+        '<path d="M28 52H832 M28 127H832" stroke="#193322"/>',
     ]
+    for i, level in enumerate([2, 4, 1, 3, 2, 4]):
+        out.append(square(28 + i % 3 * 8, 23 + i // 3 * 8, 6, level))
 
-    # day labels (Mon/Wed/Fri)
-    for r, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
-        out.append(f'<text x="{x0 - 8}" y="{TOP + r * PITCH + CELL - 2}" text-anchor="end">{label}</text>')
+    metrics = [
+        ("Contributions", f'{stats["total"]:,}'),
+        ("Active days", stats["active_days"]),
+        ("Current streak", f'{stats["current_streak"]}d'),
+        ("Longest streak", f'{stats["longest_streak"]}d'),
+    ]
+    for i, (name, value) in enumerate(metrics):
+        x = 28 + i * 207
+        out.append(label(x, 87, value, 27, ACCENT if not i else INK, weight=700))
+        out.append(label(x, 109, name, 14))
 
-    # month labels
-    last_col = -10
-    for d in days:
-        dt = date.fromisoformat(d["date"])
-        col = (dt - start).days // 7
-        if dt.day <= 7 and dt.weekday() == 0 or (d is days[0]):
-            if col - last_col >= 3:
-                out.append(f'<text x="{x0 + col * PITCH}" y="{TOP - 10}">{MONTHS[dt.month - 1]}</text>')
-                last_col = col
+    out.append(label(LEFT, 149, f"Weekly totals · peak {peak:,}"))
+    out.append(label(678, 149, "Less"))
+    for level in range(5):
+        out.append(square(716 + level * 16, 138, 12, level))
+    out.append(label(800, 149, "More"))
+    for row, initial in [(1, "M"), (3, "W"), (5, "F")]:
+        out.append(label(21, TOP + row * PITCH + 10, initial))
 
-    for d in days:
-        dt = date.fromisoformat(d["date"])
-        idx = (dt - start).days
-        col, row = idx // 7, idx % 7
-        delay = (col + row) * 0.012
-        out.append(
-            f'<rect class="d" style="animation-delay:{delay:.3f}s" x="{x0 + col * PITCH}" y="{TOP + row * PITCH}" '
-            f'width="{CELL}" height="{CELL}" rx="3" fill="{PALETTE[level_for(d, top)]}"/>'
-        )
-
-    # footer: stats + legend
-    fy = TOP + 7 * PITCH + 24
-    out.append(f'<text x="{x0}" y="{fy}" style="font-size:12px">{stats["total"]:,} contributions in the last year'
-               f' · current streak {stats["current_streak"]}d · longest {stats["longest_streak"]}d</text>')
-    lx = x0 + grid_w - (len(PALETTE) * (CELL + 4) + 70)
-    out.append(f'<text x="{lx}" y="{fy}">Less</text>')
-    for i, col in enumerate(PALETTE):
-        out.append(f'<rect x="{lx + 30 + i * (CELL + 4)}" y="{fy - 10}" width="{CELL}" height="{CELL}" rx="3" fill="{col}"/>')
-    out.append(f'<text x="{lx + 30 + len(PALETTE) * (CELL + 4) + 4}" y="{fy}">More</text>')
-    # proof the daily job is alive: when this file was last regenerated
-    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    out.append(f'<text x="{x0}" y="{fy + 20}" style="opacity:.7">last synced {stamp}</text>')
+    last_label = -4
+    for col, week in enumerate(weeks):
+        x = LEFT + col * PITCH
+        out.append(f'<g class="week" style="animation-delay:{col * 10}ms">')
+        if weekly[col]:
+            height = max(1, round(weekly[col] * 45 / peak))
+            out.append(f'<rect x="{x}" y="{205 - height}" width="12" height="{height}" '
+                       f'rx="1" fill="{ACCENT}"><title>{weekly[col]:,} this week</title></rect>')
+        for row, day in week:
+            out.append(square(x, TOP + row * PITCH, 12, day["level"]))
+            dt = date.fromisoformat(day["date"])
+            if (dt == first or dt.day == 1) and col - last_label >= 3 and col < 52:
+                out.append(label(x, 343, dt.strftime("%b")))
+                last_label = col
+        out.append("</g>")
     out.append("</svg>")
+    return "\n".join(out) + "\n"
 
-    (ROOT / "contrib-heatmap.svg").write_text("\n".join(out), encoding="utf-8")
-    print(f"wrote contrib-heatmap.svg ({weeks} weeks)")
-    return 0
+
+def main():
+    data = json.loads((ROOT / "data" / "contributions.json").read_text())
+    output = render(data["days"], data["stats"])
+    (ROOT / "contrib-heatmap.svg").write_text(output, encoding="utf-8")
+    print("wrote contrib-heatmap.svg")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

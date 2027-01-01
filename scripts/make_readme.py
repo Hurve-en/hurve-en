@@ -1,96 +1,124 @@
-#!/usr/bin/env python3
-"""Generate README.md and the link-button SVGs from profile.json + links.json.
-
-README.md is a generated file: edit profile.json / links.json / stack.json and
-re-run this script instead of editing the README by hand.
-
-Link buttons are local SVGs (links/*.svg) rather than shields.io images, so they
-cannot break when an outside service is down. Entries in links.json with an
-empty "url" are skipped.
-"""
+"""Build the Commit Grid profile offline using the last verified snapshots."""
 import json
-import re
 from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
 
-ROOT = Path(__file__).resolve().parent.parent
-MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
-CHAR_W, H = 9.4, 40  # 13px mono bold + letter-spacing
+import render_header
+import render_heatmap_svg
+import render_projects
+
+ROOT = Path(__file__).resolve().parents[1]
+GREEN, INK, MUTED = "#39d353", "#e6f4ea", "#95b8a0"
 
 
-def slug(s: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-") or "link"
+def read(path):
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 
-def button_svg(label: str, value: str, color: str) -> str:
-    l, v = label.upper(), value.upper()
-    lw = len(l) * CHAR_W + 36
-    vw = len(v) * CHAR_W + 36
-    w = lw + vw
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:g}" height="{H}" viewBox="0 0 {w:g} {H}" role="img" aria-label="{escape(label)}: {escape(value)}">'
-        f'<clipPath id="r"><rect width="{w:g}" height="{H}" rx="5"/></clipPath>'
-        f'<g clip-path="url(#r)">'
-        f'<rect width="{lw:g}" height="{H}" fill="#3b4048"/><rect x="{lw:g}" width="{vw:g}" height="{H}" fill="{color}"/></g>'
-        f'<g font-family="{MONO}" font-size="13" font-weight="700" letter-spacing="1.4" text-anchor="middle" fill="#ffffff">'
-        f'<text x="{lw / 2:g}" y="25" fill="#e6edf3">{escape(l)}</text>'
-        f'<text x="{lw + vw / 2:g}" y="25">{escape(v)}</text></g></svg>'
-    )
+def label(x, y, value, size=17, color=INK, bold=False, align="start"):
+    return (f'<text x="{x}" y="{y}" fill="{color}" text-anchor="{align}" '
+            f'font-size="{size}" font-weight="{700 if bold else 400}">'
+            f'{escape(str(value))}</text>')
 
 
-def main() -> int:
-    profile = json.loads((ROOT / "profile.json").read_text())
-    links_cfg = json.loads((ROOT / "links.json").read_text())
-    h = profile.get("handle") or profile["username"]
+def square(x, y, color, size=6):
+    return f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="1" fill="{color}"/>'
 
-    (ROOT / "links").mkdir(exist_ok=True)
-    anchors, skipped = [], []
-    for item in links_cfg["links"]:
-        if not item.get("url"):
-            skipped.append(item["label"])
-            continue
-        f = f"links/{slug(item['label'])}.svg"
-        (ROOT / f).write_text(button_svg(item["label"], item["value"], item.get("color", "#1f6feb")), encoding="utf-8")
-        anchors.append(
-            f'<a href={quoteattr(item["url"])}><img src="./{f}" height="{H}" alt={quoteattr(item["label"] + ": " + item["value"])} /></a>'
-        )
 
-    tagline = escape(links_cfg.get("tagline", ""))
-    links_html = "\n".join(anchors)
-    readme = f"""<div align="center">
+def heading(x, name):
+    dots = [square(x + i % 3 * 8, 23 + i // 3 * 8, c)
+            for i, c in enumerate(["#006d32", GREEN, "#0e4429", "#26a641", "#006d32", GREEN])]
+    return "".join(dots) + label(x + 28, 36, name, 18, bold=True)
 
-<h3><code>{h}@github ~ $ ./contributions.sh</code></h3>
-<img src="./contrib-heatmap.svg" width="860" alt="Contribution graph, refreshed daily" />
 
-<br><br>
-
-<h3><code>{h}@github ~ $ whoami</code></h3>
-<table>
-<tr>
-<td valign="top"><img src="./ascii-portrait.svg" width="420" alt="ASCII portrait" /></td>
-<td valign="top"><img src="./about.svg" width="420" alt="About me" /></td>
-</tr>
-</table>
-
-<br><br>
-
-<h3><code>{h}@github ~ $ cat stack.txt</code></h3>
-<img src="./stack-strip.svg" width="860" alt="Tech stack" />
-
-<br><br>
-
-<h3><code>{h}@github ~ $ ./links.sh</code></h3>
-<p><b>{tagline}</b></p>
-{links_html}
-
-</div>
+def panel(filename, height, title, rows):
+    content = "\n".join(rows)
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="{height}" viewBox="0 0 860 {height}"
+ role="img" aria-labelledby="title" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<title id="title">{escape(title)}</title>
+<style>
+@keyframes reveal {{from {{opacity:.78}} to {{opacity:1}}}}
+@media (prefers-reduced-motion:no-preference) {{.row {{animation:reveal .4s ease-out backwards}}}}
+</style>
+<rect x=".5" y=".5" width="859" height="{height-1}" rx="12" fill="#09140d" stroke="#193322"/>
+{content}
+</svg>
 """
-    (ROOT / "README.md").write_text(readme, encoding="utf-8")
-    print(f"wrote README.md ({len(anchors)} link buttons)")
-    if skipped:
-        print("skipped (no url yet): " + ", ".join(skipped))
-    return 0
+    (ROOT / filename).write_text(svg, encoding="utf-8")
+
+
+def about(bio):
+    rows = [heading(28, "About"), label(126, 36, "git log --graph", 14, MUTED),
+            '<path d="M28 52H832 M38 82V190" stroke="#235332" stroke-width="2"/>']
+    for i, (key, value) in enumerate(bio.items()):
+        y = 87 + i * 36
+        rows.extend([f'<g class="row" style="animation-delay:{100+i*80}ms">',
+                     square(32, y-11, GREEN if i == 0 else "#26a641", 12),
+                     label(62, y, key, 17, GREEN), label(182, y, value), "</g>"])
+    panel("grid-about.svg", 222, "About Hurveen", rows)
+
+
+def overview(data):
+    rows = [heading(28, "Public GitHub"), heading(404, "Languages"),
+            label(831, 36, "by bytes", 14, MUTED, align="end"),
+            '<path d="M28 52H832 M375 18V245" stroke="#193322"/>']
+    summary = []
+    for i, (key, name) in enumerate([("repositories", "Original repos"), ("prs", "PRs opened"),
+                                     ("issues", "Issues opened"), ("stars", "Stars received")]):
+        y = 92 + i * 44
+        rows.extend([label(28, y, name, 17, MUTED),
+                     label(344, y, data[key], 23, GREEN, True, "end")])
+        summary.append(f'{name}: {data[key]}')
+    languages = sorted(data["bytes"].items(), key=lambda pair: -pair[1])
+    total = sum(data["bytes"].values())
+    if len(languages) > 6:
+        languages = languages[:5] + [("Other", sum(n for _, n in languages[5:]))]
+    for i, (name, count) in enumerate(languages):
+        y = 82 + 31 * i
+        percent = count / total * 100
+        rows.extend([f'<g class="row" style="animation-delay:{200+i*65}ms">',
+                     label(404, y, name, 15),
+                     label(831, y, f"{percent:.1f}%", 15, MUTED, align="end")])
+        for j in range(25):
+            rows.append(square(572+j*8, y-9, GREEN if j < round(percent/4) else "#193322"))
+        rows.append("</g>")
+        summary.append(f"{name} {percent:.1f}%")
+    panel("overview.svg", 264, "Public GitHub and language bytes", rows)
+    return ", ".join(summary)
+
+
+def image(file, alt):
+    return f'<img src="./{file}.svg" width="860" alt={quoteattr(alt)} />'
+
+
+def main():
+    render_header.main()
+    render_projects.main()
+    render_heatmap_svg.main()
+    bio = read("profile.json")["bio"]
+    about(bio)
+    summary = overview(read("data/repositories.json"))
+    stats = read("data/contributions.json")["stats"]
+    links = " &nbsp;·&nbsp; ".join(
+        f'<a href={quoteattr(link["url"])}>{escape(link["label"])} ↗</a>'
+        for link in read("links.json")["links"] if link["url"])
+    content = [
+        '<!-- Generated by scripts/make_readme.py -->',
+        image("header", "Hurveen (@Hurve-en) — CS student and full-stack developer"),
+        image("grid-about", " · ".join(bio.values())),
+        image("overview", summary),
+        image("contrib-heatmap", "Last 365 days: {total:,} contributions on {active_days} days. "
+              "Current streak {current_streak} days, longest {longest_streak} days.".format(**stats)),
+        "### Selected projects",
+    ]
+    for project in read("projects.json"):
+        alt = " · ".join(filter(None, [project["name"], project.get("status"),
+                                      project["description"], *project["stack"]]))
+        card = image("projects/" + project["slug"], alt)
+        content.append(f'<a href={quoteattr(project["url"])}>{card}</a>')
+    content.append(f'<p align="center">{links}</p>')
+    (ROOT / "README.md").write_text("\n\n".join(content) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

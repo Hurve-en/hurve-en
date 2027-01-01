@@ -1,0 +1,19 @@
+{
+  "repositories": 24,
+  "stars": 1,
+  "bytes": {
+    "PLpgSQL": 11460835,
+    "TypeScript": 3427306,
+    "HTML": 2128102,
+    "JavaScript": 714791,
+    "CSS": 539035,
+    "Jupyter Notebook": 365956,
+    "Python": 157516,
+    "Java": 10634,
+    "Swift": 6935,
+    "Astro": 4997,
+    "Dockerfile": 1215
+  },
+  "prs": 214,
+  "issues": 1
+}
